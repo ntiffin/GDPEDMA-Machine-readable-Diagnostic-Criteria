@@ -119,7 +119,7 @@ CREATE TABLE gdm_stage_lookup_lines (
 
 -- >>> EDIT PATH AND FILE NAME <<<   (the line just below)
 LOAD DATA LOCAL INFILE 'C:/path/to/lookup_table.txt'
--- LOAD DATA LOCAL INFILE 'C:/Users/ntiffin/Dropbox/Documents/academic_programme/research/2024_GeD-GSN/2026_guidelines_paper/Nicki_code/final/lookup_table.txt'
+
 INTO TABLE gdm_stage_lookup_lines
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY '\b' ESCAPED BY ''
@@ -137,7 +137,7 @@ CREATE TABLE gdm_stage_data_lines (
 
 -- >>> EDIT PATH AND FILE NAME <<<   (the line just below)
 LOAD DATA LOCAL INFILE 'C:/path/to/your_data.txt'
--- LOAD DATA LOCAL INFILE 'C:/Users/ntiffin/Dropbox/Documents/academic_programme/research/2024_GeD-GSN/2026_guidelines_paper/Nicki_code/final/synthetic_dataset.txt'
+
 INTO TABLE gdm_stage_data_lines
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY '\b' ESCAPED BY ''

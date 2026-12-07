@@ -30,7 +30,7 @@
 # The folder everything else in this section is relative to.
 # Change this to wherever you've put your own copy of the lookup table,
 # your datatable, and where you want the output written.
-home_directory <- "C:/Users/ntiffin/Dropbox/Documents/academic_programme/research/2024_GeD-GSN/2026_guidelines_paper/Nicki_code/final"
+home_directory <- "C:/xxxxxx/guidelines"
 
 # The lookup table: one row per guideline, holding its thresholds and its
 # ready-to-run R formula. You normally won't need to change this unless
@@ -108,8 +108,8 @@ lookuptable <- read.delim(
   stringsAsFactors = FALSE,
   check.names = FALSE,      # keep variable names exactly as written, don't "fix" them
   na.strings = c("NULL", ""),
-  fileEncoding = "UTF-8-BOM" # lookup_table.txt carries a UTF-8 BOM so it opens
-                             # cleanly in Excel; this strips it back off on read
+  fileEncoding = "UTF-8-BOM" # strips a UTF-8 byte-order mark if one is present
+                             # (e.g. if the file was re-saved from Excel)
 )
 # Excel exports sometimes leave a trailing tab on the header row, which
 # read.delim turns into one extra variable with no name - drop it if present.
