@@ -68,7 +68,7 @@ output_filename <- "output_table.txt"
 # To use different weights, write them here as "ABBREVIATION=weight" pairs
 # separated by commas, using the same Abbreviation spelling as in the
 # lookup table (IADPSG, NICE, WHO_1999, WHO_2013, ADA, RCOG, Diabetes_UK,
-# India, NHS, MKUH, Barnley, RCHT, NDDG, CC). Weights should be between 0
+# India, NHS, MKUH, Barnsley, RCHT, NDDG, CC). Weights should be between 0
 # and 5. Any guideline you don't mention keeps the default weight of 1.
 #
 # Example: combined_outcome_weights_string <- "IADPSG=2, WHO_1999=0.5"
@@ -121,7 +121,7 @@ lookuptable <- lookuptable[, names(lookuptable) != ""]
 # to evaluate a subset, uncomment the line below and edit the list to the
 # Abbreviation values you want (see the lookup table's Abbreviation variable
 # for the full list, e.g. IADPSG, NICE, WHO_1999, WHO_2013, ADA, RCOG,
-# Diabetes_UK, India, NHS, MKUH, Barnley, RCHT, NDDG, CC).
+# Diabetes_UK, India, NHS, MKUH, Barnsley, RCHT, NDDG, CC).
 #
 # This only ever affects the in-memory copy of the lookup table for this
 # run - it never modifies lookup_table.txt itself, so the single source of

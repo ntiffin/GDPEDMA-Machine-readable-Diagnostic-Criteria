@@ -85,7 +85,7 @@ combined_outcome_weights_string <- "IADPSG=2, WHO_1999=0.5"
 
 Guideline abbreviations currently in the lookup table: `IADPSG`, `NICE`,
 `WHO_1999`, `WHO_2013`, `ADA`, `RCOG`, `Diabetes_UK`, `India`, `NHS`,
-`MKUH`, `Barnley`, `RCHT`, `NDDG`, `CC`.
+`MKUH`, `Barnsley`, `RCHT`, `NDDG`, `CC`.
 
 Typos or out-of-range weights (outside 0-5) are ignored with a warning
 rather than silently breaking the run - check the console output for any

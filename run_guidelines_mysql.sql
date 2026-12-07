@@ -803,7 +803,7 @@ CALL run_guidelines(@gdm_dataset_table, @gdm_lookup_table, @gdm_weights, @gdm_su
 --
 -- The abbreviations you can use in @gdm_weights and @gdm_subset are the values in
 -- the lookup table's Abbreviation variable: IADPSG, NICE, WHO_1999, WHO_2013, ADA,
--- RCOG, Diabetes_UK, India, NHS, MKUH, Barnley, RCHT, NDDG, CC.
+-- RCOG, Diabetes_UK, India, NHS, MKUH, Barnsley, RCHT, NDDG, CC.
 
 
 -- =============================================================================
@@ -825,7 +825,7 @@ CALL run_guidelines(@gdm_dataset_table, @gdm_lookup_table, @gdm_weights, @gdm_su
 --   UNION ALL SELECT 'India',       SUM(India = 1),       SUM(India = 0),       SUM(India IS NULL)       FROM dataset_table
 --   UNION ALL SELECT 'NHS',         SUM(NHS = 1),         SUM(NHS = 0),         SUM(NHS IS NULL)         FROM dataset_table
 --   UNION ALL SELECT 'MKUH',        SUM(MKUH = 1),        SUM(MKUH = 0),        SUM(MKUH IS NULL)        FROM dataset_table
---   UNION ALL SELECT 'Barnley',     SUM(Barnley = 1),     SUM(Barnley = 0),     SUM(Barnley IS NULL)     FROM dataset_table
+--   UNION ALL SELECT 'Barnsley',    SUM(Barnsley = 1),    SUM(Barnsley = 0),    SUM(Barnsley IS NULL)    FROM dataset_table
 --   UNION ALL SELECT 'RCHT',        SUM(RCHT = 1),        SUM(RCHT = 0),        SUM(RCHT IS NULL)        FROM dataset_table
 --   UNION ALL SELECT 'NDDG',        SUM(NDDG = 1),        SUM(NDDG = 0),        SUM(NDDG IS NULL)        FROM dataset_table
 --   UNION ALL SELECT 'CC',          SUM(CC = 1),          SUM(CC = 0),          SUM(CC IS NULL)          FROM dataset_table;
@@ -846,7 +846,7 @@ CALL run_guidelines(@gdm_dataset_table, @gdm_lookup_table, @gdm_weights, @gdm_su
 --     India           61   189    751
 --     NHS            149   405    447
 --     MKUH           149   405    447
---     Barnley        149   405    447
+--     Barnsley       149   405    447
 --     RCHT           149   405    447
 --     NDDG            48   188    765
 --     CC              84   152    765
