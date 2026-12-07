@@ -1,7 +1,7 @@
 -- =============================================================================
 -- GDM GUIDELINES PIPELINE - MySQL version
 --
--- The SQL equivalent of run_guidelines.R, for people who would rather stay
+-- The SQL equivalent of run_guidelines_R.R, for people who would rather stay
 -- inside their database. It
 --
 --   PART 0  is the configuration. Everything you need to edit is in it: the table

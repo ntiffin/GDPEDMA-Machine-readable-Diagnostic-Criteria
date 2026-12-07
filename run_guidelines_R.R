@@ -27,10 +27,10 @@
 # CONFIGURATION - edit this section for your own setup
 # =============================================================================
 
-# The folder everything else in this section is relative to.
-# Change this to wherever you've put your own copy of the lookup table,
-# your datatable, and where you want the output written.
-home_directory <- "C:/xxxxxx/guidelines"
+# The folder everything else in this section is relative to. "." means the
+# folder R is currently working in, so the script runs as-is from the
+# downloaded folder; otherwise put the full path here (forward slashes).
+home_directory <- "."
 
 # The lookup table: one row per guideline, holding its thresholds and its
 # ready-to-run R formula. You normally won't need to change this unless

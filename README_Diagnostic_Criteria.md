@@ -11,10 +11,12 @@ plus a combined summary score.
 | File | What it is |
 |---|---|
 | `lookup_table.txt` | **The single source of truth.** One row per guideline: its thresholds, a ready-to-run R formula (`Algorithm_R`) that references those thresholds by name rather than hardcoding numbers, and an explicit `required_variables` variable listing exactly which datatable variables that formula needs. To change a threshold, add a guideline, or add a new required variable (e.g. age, parity - not just glucose values), edit this file - never edit a formula's numbers directly in code. |
-| `run_guidelines.R` | The pipeline. Reads the lookup table and your datatable, works out per guideline what data each person needs, evaluates it, and writes the output. |
+| `run_guidelines_R.R` | The pipeline. Reads the lookup table and your datatable, works out per guideline what data each person needs, evaluates it, and writes the output. |
 | `run_guidelines_mysql.sql` | The same pipeline as a MySQL stored procedure, for people who prefer to stay in their database. Uses the same lookup table (loaded into a MySQL table) and gives the same results. See "Running it in MySQL instead of R" below. |
 | `synthetic_dataset.txt` | A made-up example dataset (1001 women), included so this script runs out of the box. Replace with your own data when ready - see below. |
-| `README.md` | This file. |
+| `README_Diagnostic_Criteria.md` | This file. |
+| `HOWTO_repurposing_for_another_condition.pdf` | Step-by-step instructions for building a lookup table for a different condition and set of guidelines. |
+| `LICENSE_for_GDPEDMA_Diagnostic_Criteria_code.pdf` | The licence for this code. |
 
 If you need to regenerate `lookup_table.txt` from a raw Excel-exported
 source table (e.g. because the underlying guideline definitions changed),
@@ -23,11 +25,13 @@ not part of this package.
 
 ## Running it on your own data
 
-Open `run_guidelines.R` and edit only the **CONFIGURATION** block near the
+Open `run_guidelines_R.R` and edit only the **CONFIGURATION** block near the
 top of the file:
 
-- `home_directory` - the folder everything else is relative to (this
-  package's folder, unless you've moved things around).
+- `home_directory` - the folder everything else is relative to. The default,
+  `"."`, is the folder R is currently working in, so the script runs as-is
+  if you open R or RStudio in this package's folder. Otherwise put the full
+  path to the folder here, with forward slashes, for example `home_directory <- "C:/xxxxxx/guidelines"`.
 - `lookuptable_filename` - usually leave as `lookup_table.txt`.
 - `datatable_filename` - your own data file (tab-separated `.txt`). One row
   per person. Variable names must match the names in the lookup table's `required_variables` -
@@ -46,6 +50,34 @@ If your datatable has no variable with a name a guideline needs (a typo, or a
 missing `_mmoll` suffix), the script says so at the start of the run and lists
 which guidelines will come out NA for everyone, rather than quietly giving
 NA.
+
+## Checking your installation
+
+Before using your own data, run `run_guidelines_R.R` unchanged on the
+included `synthetic_dataset.txt` (1001 women). The console prints the
+Positive column below; the Negative (0) and NA counts can be checked in
+`output_table.txt`. The expected results are:
+
+| Guideline | Positive | Negative | NA |
+|---|---|---|---|
+| IADPSG | 191 | 363 | 447 |
+| NICE | 149 | 405 | 447 |
+| WHO_1999 | 130 | 424 | 447 |
+| WHO_2013 | 191 | 363 | 447 |
+| ADA | 191 | 363 | 447 |
+| RCOG | 149 | 405 | 447 |
+| Diabetes_UK | 149 | 405 | 447 |
+| India | 61 | 189 | 751 |
+| NHS | 149 | 405 | 447 |
+| MKUH | 149 | 405 | 447 |
+| Barnsley | 149 | 405 | 447 |
+| RCHT | 149 | 405 | 447 |
+| NDDG | 48 | 188 | 765 |
+| CC | 84 | 152 | 765 |
+
+For `outcome_combined`, 156 people are NA and the values sum to 1939.
+The MySQL version should give the same numbers (see the end of
+`run_guidelines_mysql.sql`).
 
 ## The output file
 
@@ -72,7 +104,7 @@ By default every guideline has a weight of 1, so `outcome_combined` is just
 a count of how many guidelines that person met.
 
 **To change the weighting**, edit the `combined_outcome_weights_string`
-line in the CONFIGURATION block (line 75 of `run_guidelines.R` as of
+line in the CONFIGURATION block (line 75 of `run_guidelines_R.R` as of
 this version - search the file for `combined_outcome_weights_string` if
 the line has since moved). Write it as comma-separated `ABBREVIATION=weight` pairs, using the same
 spelling as the `Abbreviation` variable in the lookup table. Weights must be
@@ -94,7 +126,7 @@ rather than silently breaking the run - check the console output for any
 ## Running only a subset of guidelines
 
 By default every guideline in the lookup table is evaluated. To restrict a
-run to a subset, open `run_guidelines.R`, find the commented-out line
+run to a subset, open `run_guidelines_R.R`, find the commented-out line
 just after the lookup table is read in (search for `OPTIONAL: restrict`),
 uncomment it, and edit the list of `Abbreviation` values to the guidelines
 you want, e.g.:
@@ -108,7 +140,7 @@ This only filters the in-memory copy used for that run - it never modifies
 
 ## Running it in MySQL instead of R
 
-`run_guidelines_mysql.sql` does what `run_guidelines.R` does, entirely
+`run_guidelines_mysql.sql` does what `run_guidelines_R.R` does, entirely
 inside MySQL. It is one script in four parts:
 
 - **Part 0 - configuration (everything you edit is here).** The names of the
